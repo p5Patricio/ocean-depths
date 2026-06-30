@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent Teams Lite (ATL)
+.atl/
+
+# OpenSpec
+openspec/

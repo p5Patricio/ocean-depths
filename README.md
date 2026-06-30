@@ -1,73 +1,86 @@
-# React + TypeScript + Vite
+# 🌊 Ocean Depths
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![Vite](https://img.shields.io/badge/Vite-8.0-blueviolet?logo=vite&style=flat-round)](https://vite.dev/)
+[![React](https://img.shields.io/badge/React-19.0-blue?logo=react&style=flat-round)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?logo=typescript&style=flat-round)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-cyan?logo=tailwindcss&style=flat-round)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.0-orange?logo=framer&style=flat-round)](https://www.framer.com/motion/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Active-green?logo=github&style=flat-round)](https://pages.github.com/)
 
-Currently, two official plugins are available:
+**Ocean Depths** is an interactive, highly immersive web experience designed to take users on a vertical scroll journey from the sunny ocean surface down to the deepest, darkest trenches of the planet. Through real-time telemetry, procedural ambient synthesizers, and bioluminescent visuals, the website explores the biological, historical, and mythical secrets hidden beneath the waves.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🔗 **Live Demo:** [https://p5patricio.github.io/ocean-depths/](https://p5patricio.github.io/ocean-depths/)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🌟 Key Features
 
-## Expanding the ESLint configuration
+### 📡 1. Card-Relative Depth Telemetry
+Unlike traditional linear scroll tracking, Ocean Depths uses a **custom scroll interpolation algorithm** that calculates depth based on the proximity of surrounding cards to the viewport center. This guarantees:
+- **Telemetry Precision:** The HUD displays the exact depth of the item currently occupying the center of the screen.
+- **Dossier Stability:** Expanding scientific dossiers dynamically changes scroll height without shifting or skewing the current depth telemetry.
+- **Accurate Navigation:** Sidebar timeline dots navigate smoothly and align precisely to the corresponding depth zone.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🎵 2. Procedural Ambient Synth & Visualizer
+Built using the **Web Audio API** to generate a procedurally changing deep sea soundscape:
+- **Custom White Noise Generator:** Generates custom ambient water noise filtered dynamically based on current depth.
+- **Low-Frequency Sub-Bass Oscillator:** Adds a deep sub-bass hum that strengthens as the user descends into the abyss.
+- **Click-to-Initialize Audio:** Features a canvas-based frequency visualizer that acts as a toggle to start audio smoothly at 50% volume.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 🔦 3. Flashlight & Abyss Darkness Mask
+As the user enters the Midnight and Abyssal zones, the page is covered by an interactive darkness mask.
+- **Spotlight Cursor:** A radial gradient spotlight follows the mouse, simulating a flashlight beam illuminating the cards.
+- **Mobile Touch Coordinates:** Fully adapted for touch viewports with touch event tracking (`touchstart`, `touchmove`) and an expanded flashlight radius for optimal readability.
+- **Darkness Effect Switch:** A premium Framer Motion switch toggle inside the Settings Drawer allows users to deactivate the flashlight visual effect for a fully lit, clear view.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 📖 4. Didactic Timeline (44 Unique Entries)
+An expanded educational database of 44 unique entries spanning across all zones (Surface, Twilight, Midnight, Abyssal, Hadal):
+- **Diverse Categories:** Categorized into **Biological** (deep-sea marine life), **Historical** (shipwrecks and submersibles), and **Mythical** (sea monsters, ancient folklore, and underwater ruins).
+- **No Duplicates:** Contains distinct, scientifically-curated entries (including the Giant Amphipod, Mariana Snailfish, Izu-Ogasawara record-breaking fish, and USS Samuel B. Roberts).
+- **Scientific Dossiers:** Clickable expanding dossiers that reveal binomial names, key facts in English and Spanish, and realistic underwater photography.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 💼 5. Luminous Developer Footer
+Located in the deepest trench, the developer card is placed above the darkness overlay (`z-45 relative`) and features a static bioluminescent cyan glow backdrop and custom styling for **pato-dev**. It links directly to social profiles and the personal portfolio.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🛠️ Tech Stack
+- **Core:** React 19, TypeScript, Vite 8
+- **Styling:** Tailwind CSS 4, Lucide React
+- **Animations:** Framer Motion 12
+- **Audio Logic:** Web Audio API (procedural oscillators, gain nodes, and biquad filters)
+- **Image Compression:** WebP format (optimized for fast page load times and minimal repository footprints)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 🚀 How to Run Locally
+
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
+
+### Installation & Run
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/p5Patricio/ocean-depths.git
+   cd ocean-depths
+   ```
+2. Install dependencies:
+   ```bash
+   pnpm install
+   # or npm install
+   ```
+3. Run the development server:
+   ```bash
+   pnpm dev
+   # or npm run dev
+   ```
+4. Build the production package:
+   ```bash
+   pnpm build
+   # or npm run build
+   ```
+
+---
+
+## 📄 License
+This project is open-source and available under the MIT License. Developed with 💙 by [pato-dev](https://patodev.com/).
