@@ -1551,7 +1551,7 @@ const DepthCard = React.forwardRef<HTMLDivElement, {
             variants={imageVariants}
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.4 }}
-            src={item.image} 
+            src={`${import.meta.env.BASE_URL}${item.image.replace(/^\//, '')}`} 
             alt={item.title[language]} 
             className="w-full h-80 xl:h-96 2xl:h-[420px] object-cover"
           />
@@ -1682,7 +1682,7 @@ const DepthCard = React.forwardRef<HTMLDivElement, {
           variants={imageVariants}
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.4 }}
-          src={item.image} 
+          src={`${import.meta.env.BASE_URL}${item.image.replace(/^\//, '')}`} 
           alt={item.title[language]} 
           className="w-full h-72 xl:h-80 2xl:h-96 object-cover"
         />
@@ -3186,7 +3186,7 @@ const App = () => {
               <div className="relative shrink-0">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-950/60 to-slate-900 border-2 border-cyan-400/40 p-1.5 flex items-center justify-center shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:scale-105 hover:border-cyan-300 transition-all duration-300">
                   <img 
-                    src="/logo_patodev.webp" 
+                    src={`${import.meta.env.BASE_URL}logo_patodev.webp`} 
                     alt="pato-dev logo" 
                     className="w-full h-full object-contain rounded-xl"
                   />
